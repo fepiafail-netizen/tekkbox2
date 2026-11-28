@@ -1,0 +1,25 @@
+name: VST3 bauen
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Projekt einrichten
+        run: cmake -B build -A x64
+
+      - name: Plugin kompilieren
+        run: cmake --build build --config Release --target TekkBox_VST3 TekkBox_Standalone
+
+      - name: Ergebnis hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: TekkBox-VST3-Windows
+          path: |
+            build/TekkBox_artefacts/Release/VST3/
+            build/TekkBox_artefacts/Release/Standalone/
