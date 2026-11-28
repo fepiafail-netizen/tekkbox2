@@ -17,6 +17,7 @@ FetchContent_MakeAvailable(JUCE)
 juce_add_plugin(TekkBox
     COMPANY_NAME "Tekk Box"
     PRODUCT_NAME "Tekk Box"
+    BUNDLE_ID com.tekkbox.tekkbox
     IS_SYNTH TRUE
     NEEDS_MIDI_INPUT TRUE
     NEEDS_MIDI_OUTPUT FALSE
@@ -28,9 +29,20 @@ juce_add_plugin(TekkBox
     VST3_CATEGORIES Instrument Drum
     FORMATS VST3 Standalone)
 
+# Quelldateien im Ordner Source oder direkt im Hauptordner finden
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Source/PluginProcessor.cpp")
+    set(SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/Source")
+elseif(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/PluginProcessor.cpp")
+    set(SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+else()
+    message(FATAL_ERROR "PluginProcessor.cpp fehlt. Bitte die 6 Dateien aus dem Ordner Source hochladen.")
+endif()
+message(STATUS "Quelldateien in: ${SRC_DIR}")
+
 target_sources(TekkBox PRIVATE
-    Source/PluginProcessor.cpp
-    Source/PluginEditor.cpp)
+    ${SRC_DIR}/PluginProcessor.cpp
+    ${SRC_DIR}/PluginEditor.cpp)
+target_include_directories(TekkBox PRIVATE ${SRC_DIR})
 
 target_compile_definitions(TekkBox PUBLIC
     JUCE_WEB_BROWSER=0
